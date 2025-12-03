@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'accounts',
     'sales',
     'analytics',
+    'forecasting',
     'rest_framework',
     'rest_framework.authtoken',
     'channels',

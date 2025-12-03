@@ -3,6 +3,7 @@ import { Box, Grid } from "@mui/material";
 import KPICard from "./KPICard";
 import Charts from "./Charts";
 import Filters from "./Filters";
+import ForecastChart from "./ForecastChart";
 import API from "../api/api";
 
 function Dashboard() {
@@ -14,7 +15,7 @@ function Dashboard() {
       const token = localStorage.getItem("token");
       const res = await API.get("analytics/summary/", {
         headers: { Authorization: `Token ${token}` },
-        params: filters, 
+        params: filters,
       });
       setSummary(res.data);
     } catch (err) {
@@ -55,31 +56,13 @@ function Dashboard() {
       <Filters onFilter={handleFilter} />
 
       <Grid container spacing={2}>
-        <KPICard
-          title="Total Revenue"
-          value={summary.total_revenue}
-          prefix="$"
-          decimals={3}
-        />
-        <KPICard
-          title="Total Orders"
-          value={summary.total_orders}
-          decimals={0}
-        />
-        <KPICard
-          title="Average Order"
-          value={summary.average_order_value}
-          prefix="$"
-          decimals={3}
-        />
-        <KPICard
-          title="Total Quantity"
-          value={summary.total_quantity}
-          decimals={0}
-        />
+        <KPICard title="Total Revenue" value={summary.total_revenue} prefix="$" decimals={3} />
+        <KPICard title="Total Orders" value={summary.total_orders} decimals={0} />
+        <KPICard title="Average Order" value={summary.average_order_value} prefix="$" decimals={3} />
+        <KPICard title="Total Quantity" value={summary.total_quantity} decimals={0} />
       </Grid>
 
-      <Grid container spacing={3} mt={1} ml={4} >
+      <Grid container spacing={3} mt={1}>
         <Grid item xs={12}>
           <Charts
             title="Top Products"
@@ -91,6 +74,7 @@ function Dashboard() {
             fullWidth
           />
         </Grid>
+
         <Grid item xs={12}>
           <Charts
             title="Top Clients (Total Spent)"
@@ -103,6 +87,7 @@ function Dashboard() {
             fullWidth
           />
         </Grid>
+
         <Grid item xs={12}>
           <Charts
             title="Sales by Day"
@@ -111,6 +96,19 @@ function Dashboard() {
             barKey="total_sales"
             valueFormatter={(val) => `$${Number(val).toFixed(2)}`}
             barColor="#ff9800"
+            height={380}
+            fullWidth
+          />
+        </Grid>
+
+        <Grid item xs={12} ml={4}>
+          <ForecastChart 
+            title="Sales Forecast"
+            xKey="date"
+            lineKey="forecast"
+            actualKey="actual"
+            forecastColor="#1976d2"
+            actualColor="#ef5350"
             height={380}
             fullWidth
           />
